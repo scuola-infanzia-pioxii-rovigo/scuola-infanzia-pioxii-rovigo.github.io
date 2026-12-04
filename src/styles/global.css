@@ -126,23 +126,24 @@ p {
   top: 0;
   z-index: 50;
   height: var(--header-h);
+  background: color-mix(in srgb, var(--paper) 48%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
   border-bottom: 1px solid var(--line);
-}
-/* Sfondo semitrasparente su un livello a parte: backdrop-filter direttamente
-   sull'header farebbe da riferimento al menu a schermo intero (position: fixed). */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: color-mix(in srgb, var(--paper) 62%, transparent);
-  backdrop-filter: blur(12px) saturate(1.2);
 }
 /* Safari più vecchi: il minificatore elimina il prefisso se sta nella stessa regola */
 @supports (-webkit-backdrop-filter: none) {
-  .site-header::before {
-    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  .site-header {
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
   }
+  .site-header:has(.nav-mobile[open]) {
+    -webkit-backdrop-filter: none;
+  }
+}
+/* Con il menu a schermo intero aperto il filtro va tolto: un backdrop-filter sull'header
+   farebbe da riferimento al pannello (position: fixed) e lo rimpicciolirebbe all'header. */
+.site-header:has(.nav-mobile[open]) {
+  backdrop-filter: none;
+  background: var(--paper);
 }
 .site-header .wrap {
   height: 100%;
