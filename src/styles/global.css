@@ -136,8 +136,13 @@ p {
   inset: 0;
   z-index: -1;
   background: color-mix(in srgb, var(--paper) 62%, transparent);
-  backdrop-filter: blur(10px) saturate(1.2);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+/* Safari più vecchi: il minificatore elimina il prefisso se sta nella stessa regola */
+@supports (-webkit-backdrop-filter: none) {
+  .site-header::before {
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  }
 }
 .site-header .wrap {
   height: 100%;
