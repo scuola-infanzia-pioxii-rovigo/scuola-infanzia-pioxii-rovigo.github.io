@@ -4,8 +4,6 @@ import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
-import { Image } from 'astro:assets';
-import logoScuola from '../assets/logo-scuola.webp';
 import ogDefault from '../assets/uploads/scuola-facciata-nuova.webp';
 
 interface Props {
@@ -104,7 +102,8 @@ const jsonLd = {
           </summary>
           <nav class="panel" aria-label="Principale">
             <a class="panel-logo" href="/" aria-label={`${site.nome}, ${site.citta} – home`}>
-              <Image src={logoScuola} alt="" width={120} height={119} loading="eager" />
+              <small>Scuola dell’infanzia</small>
+              <strong>Pio XII</strong>
             </a>
             {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
           </nav>

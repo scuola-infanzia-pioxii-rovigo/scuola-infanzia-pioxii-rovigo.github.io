@@ -234,15 +234,28 @@ p {
 }
 .nav-mobile .panel-logo {
   position: absolute;
-  top: 0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: block;
-  line-height: 0;
+  top: 0;
+  left: var(--gutter);
+  height: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1.05;
 }
-.nav-mobile .panel-logo img {
-  width: 56px;
-  height: auto;
+.nav-mobile .panel-logo small {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.nav-mobile .panel-logo strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--blue);
 }
 .nav-mobile .panel a:not(.panel-logo) {
   font-family: var(--font-display);
