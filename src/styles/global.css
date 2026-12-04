@@ -126,8 +126,18 @@ p {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: var(--paper);
   border-bottom: 1px solid var(--line);
+}
+/* Sfondo semitrasparente su un livello a parte: backdrop-filter direttamente
+   sull'header farebbe da riferimento al menu a schermo intero (position: fixed). */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
 }
 .site-header .wrap {
   height: 100%;
