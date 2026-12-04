@@ -4,6 +4,8 @@ import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
+import logoScuola from '../assets/logo-scuola.webp';
 import ogDefault from '../assets/uploads/scuola-facciata-nuova.webp';
 
 interface Props {
@@ -96,8 +98,14 @@ const jsonLd = {
         </nav>
 
         <details class="nav-mobile">
-          <summary>Menu</summary>
+          <summary>
+            <span class="open-label">Menu</span>
+            <span class="close-label">Chiudi</span>
+          </summary>
           <nav class="panel" aria-label="Principale">
+            <a class="panel-logo" href="/" aria-label={`${site.nome}, ${site.citta} – home`}>
+              <Image src={logoScuola} alt="" width={120} height={119} loading="eager" />
+            </a>
             {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
           </nav>
         </details>
@@ -162,5 +170,24 @@ const jsonLd = {
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        var menu = document.querySelector('.nav-mobile');
+        if (!menu) return;
+        menu.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('.panel a')) menu.removeAttribute('open');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && menu.open) {
+            menu.removeAttribute('open');
+            menu.querySelector('summary').focus();
+          }
+        });
+        window.addEventListener('pageshow', function () {
+          menu.removeAttribute('open');
+        });
+      })();
+    </script>
   </body>
 </html>

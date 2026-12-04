@@ -126,9 +126,7 @@ p {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap {
@@ -187,6 +185,8 @@ p {
   position: relative;
 }
 .nav-mobile summary {
+  position: relative;
+  z-index: 2;
   list-style: none;
   cursor: pointer;
   font-weight: 700;
@@ -198,30 +198,71 @@ p {
 .nav-mobile summary::-webkit-details-marker {
   display: none;
 }
+.nav-mobile .close-label,
+.nav-mobile[open] .open-label {
+  display: none;
+}
+.nav-mobile[open] .close-label {
+  display: inline;
+}
 .nav-mobile[open] summary {
   background: var(--ink);
   color: var(--paper);
 }
+
+/* Menu a schermo intero */
 .nav-mobile .panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.75rem);
-  min-width: 15rem;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 20px 50px -20px rgba(20, 33, 61, 0.35);
-  padding: 0.5rem;
-  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: calc(var(--header-h) + 1rem) var(--gutter);
+  overflow-y: auto;
+  animation: panel-in 0.25s ease-out;
 }
-.nav-mobile .panel a {
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
-  font-size: 1.05rem;
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+.nav-mobile .panel-logo {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  line-height: 0;
+}
+.nav-mobile .panel-logo img {
+  width: 56px;
+  height: auto;
+}
+.nav-mobile .panel a:not(.panel-logo) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-align: center;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
 }
 .nav-mobile .panel a[aria-current='page'] {
-  background: var(--paper-2);
   color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--sun);
+  text-underline-offset: 0.3em;
+}
+body:has(.nav-mobile[open]) {
+  overflow: hidden;
 }
 
 @media (min-width: 820px) {
