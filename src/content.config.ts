@@ -18,6 +18,7 @@ const progetti = defineCollection({
     titolo: z.string(),
     descrizione: z.string(),
     ordine: z.number(),
+    partner: z.object({ nome: z.string(), logo: z.string(), url: z.string().url() }).optional(),
   }),
 });
 

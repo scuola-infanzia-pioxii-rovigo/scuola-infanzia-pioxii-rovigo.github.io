@@ -1,13 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import { resolveImage } from '../lib/images';
 
 const progetti = (await getCollection('progetti')).sort((a, b) => a.data.ordine - b.data.ordine);
 ---
 
 <Layout
   title="I nostri progetti"
-  description="Inglese emozionale, musica, coding, yoga, attività motoria, progetto orto e altro: i progetti didattici della scuola dell’infanzia Pio XII di Rovigo."
+  description="Inglese, musica, coding, psicomotricità, progetto lettura, progetto orto e altro: i progetti didattici della scuola dell’infanzia Pio XII di Rovigo."
 >
   <div class="wrap page-head">
     <p class="eyebrow">Cosa facciamo</p>
@@ -20,6 +22,12 @@ const progetti = (await getCollection('progetti')).sort((a, b) => a.data.ordine 
           <span class="num">{String(i + 1).padStart(2, '0')}</span>
           <h2>{p.data.titolo}</h2>
           <p>{p.data.descrizione}</p>
+          {p.data.partner && (
+            <a class="partner" href={p.data.partner.url} target="_blank" rel="noopener" aria-label={`Con la collaborazione di ${p.data.partner.nome} (si apre in una nuova scheda)`}>
+              <span>Con la collaborazione di</span>
+              <Image src={resolveImage(p.data.partner.logo)!} alt={p.data.partner.nome} height={44} />
+            </a>
+          )}
         </article>
       ))
     }

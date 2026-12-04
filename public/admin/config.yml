@@ -91,6 +91,14 @@ collections:
       - { name: titolo, label: Nome del progetto, widget: string }
       - { name: descrizione, label: Descrizione, widget: text }
       - { name: ordine, label: Posizione nell'elenco (1 = primo), widget: number, value_type: int, min: 1 }
+      - name: partner
+        label: Con la collaborazione di (facoltativo)
+        widget: object
+        required: false
+        fields:
+          - { name: nome, label: Nome (es. Babylon Lingue Rovigo), widget: string }
+          - { name: logo, label: Logo, widget: image }
+          - { name: url, label: Sito web (indirizzo completo), widget: string }
 
   - name: persone
     label: Persone
