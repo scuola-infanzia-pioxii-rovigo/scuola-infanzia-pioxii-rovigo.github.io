@@ -120,6 +120,16 @@ p {
   font-size: clamp(2rem, 4.2vw, 3.1rem);
 }
 
+/* ---------- Testo selezionato ---------- */
+::selection {
+  background: var(--blue);
+  color: var(--white);
+}
+.site-footer ::selection {
+  background: var(--sun);
+  color: var(--blue-dark);
+}
+
 /* ---------- Puntatore personalizzato (solo mouse) ---------- */
 #cursor-dot,
 #cursor-ring {
