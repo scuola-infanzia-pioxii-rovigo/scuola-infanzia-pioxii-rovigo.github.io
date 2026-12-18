@@ -83,6 +83,8 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
 
     <header class="site-header">
       <div class="wrap">
@@ -174,6 +176,63 @@ const jsonLd = {
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      /* Puntatore personalizzato: solo con mouse/trackpad (non su touch) */
+      (function () {
+        if (!window.matchMedia('(pointer: fine)').matches) return;
+        var dot = document.getElementById('cursor-dot');
+        var ring = document.getElementById('cursor-ring');
+        if (!dot || !ring) return;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var mx = 0, my = 0, rx = 0, ry = 0, running = false, seen = false;
+        document.documentElement.classList.add('has-cursor');
+
+        function place(el, x, y) {
+          el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+        }
+        function loop() {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          place(ring, rx, ry);
+          if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) {
+            requestAnimationFrame(loop);
+          } else {
+            running = false;
+          }
+        }
+        window.addEventListener('mousemove', function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!seen) {
+            seen = true;
+            rx = mx;
+            ry = my;
+            place(ring, rx, ry);
+            document.documentElement.classList.add('cursor-on');
+          }
+          place(dot, mx, my);
+          if (still) {
+            rx = mx;
+            ry = my;
+            place(ring, rx, ry);
+          } else if (!running) {
+            running = true;
+            requestAnimationFrame(loop);
+          }
+        });
+        document.addEventListener('mouseleave', function () {
+          document.documentElement.classList.remove('cursor-on');
+        });
+        document.addEventListener('mouseenter', function () {
+          if (seen) document.documentElement.classList.add('cursor-on');
+        });
+        document.addEventListener('mouseover', function (e) {
+          var t = e.target.closest && e.target.closest('a, button, summary, label, input, textarea, select');
+          ring.classList.toggle('hover', !!t);
+        });
+      })();
+    </script>
 
     <script is:inline>
       (function () {
