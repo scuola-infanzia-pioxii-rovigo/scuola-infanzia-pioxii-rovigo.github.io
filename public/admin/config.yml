@@ -8,6 +8,12 @@ backend:
 locale: it
 site_url: https://pioxiirovigo.it
 display_url: https://pioxiirovigo.it
+
+# Schermata di accesso e intestazione del pannello: logo della scuola (lo stesso della favicon)
+# e titolo al posto di "Sveltia CMS"
+app_title: Pio XII Dashboard
+logo:
+  src: /favicon.svg
 local_backend: true
 
 media_folder: src/assets/uploads
