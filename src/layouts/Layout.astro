@@ -238,16 +238,49 @@ const jsonLd = {
       (function () {
         var menu = document.querySelector('.nav-mobile');
         if (!menu) return;
+        var summary = menu.querySelector('summary');
+        var panel = menu.querySelector('.panel');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var closing = false;
+
+        // Chiusura animata: <details> toglie subito il contenuto, quindi aspetto
+        // che la tenda sia risalita e solo dopo rimuovo "open".
+        function close(focusSummary) {
+          if (!menu.open || closing) return;
+          if (reduce.matches) {
+            menu.removeAttribute('open');
+          } else {
+            closing = true;
+            menu.classList.add('closing');
+            var done = function () {
+              if (!closing) return;
+              closing = false;
+              menu.removeAttribute('open');
+              menu.classList.remove('closing');
+            };
+            panel.addEventListener('animationend', function h(e) {
+              if (e.target !== panel) return;
+              panel.removeEventListener('animationend', h);
+              done();
+            });
+            setTimeout(done, 800);
+          }
+          if (focusSummary) summary.focus();
+        }
+
+        summary.addEventListener('click', function (e) {
+          if (closing) { e.preventDefault(); return; }
+          if (menu.open) { e.preventDefault(); close(false); }
+        });
         menu.addEventListener('click', function (e) {
-          if (e.target.closest && e.target.closest('.panel a')) menu.removeAttribute('open');
+          if (e.target.closest && e.target.closest('.panel a')) close(false);
         });
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && menu.open) {
-            menu.removeAttribute('open');
-            menu.querySelector('summary').focus();
-          }
+          if (e.key === 'Escape' && menu.open) close(true);
         });
         window.addEventListener('pageshow', function () {
+          closing = false;
+          menu.classList.remove('closing');
           menu.removeAttribute('open');
         });
       })();
