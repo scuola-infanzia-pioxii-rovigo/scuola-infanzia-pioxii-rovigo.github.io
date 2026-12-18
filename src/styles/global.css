@@ -313,9 +313,9 @@ html.menu-open .menu-btn {
 html.menu-open .menu-panel {
   transform: none;
   visibility: visible;
-  /* apertura: un po' più lenta, la tenda scende */
+  /* apertura: la tenda scende (stessa durata della chiusura) */
   transition:
-    transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
     visibility 0s;
 }
 .menu-panel a {
