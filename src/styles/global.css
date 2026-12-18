@@ -59,7 +59,24 @@ img {
 
 a {
   color: inherit;
-  text-decoration-style: dashed;
+}
+
+/* Sottolineatura tratteggiata con trattini più distanziati di quelli del browser
+   (text-decoration: dashed non permette di regolare lo spazio). Colore: --dash. */
+.contact a:not(.btn),
+.legal a,
+.credit a,
+.arrow-link {
+  text-decoration: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--dash, currentColor) 0 4px,
+    transparent 4px 10px
+  );
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 3px;
 }
 
 h1,
@@ -339,11 +356,12 @@ p {
 }
 .nav-mobile .panel a[aria-current='page'] {
   color: var(--blue);
-  text-decoration: underline;
-  text-decoration-style: dashed;
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--sun);
-  text-underline-offset: 0.3em;
+  --dash: var(--sun);
+  background-image: repeating-linear-gradient(90deg, var(--dash) 0 7px, transparent 7px 16px);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-position: 0 calc(100% + 0.2em);
+  background-size: 100% 3px;
 }
 body:has(.nav-mobile[open]) {
   overflow: hidden;
@@ -400,8 +418,8 @@ body:has(.nav-mobile[open]) {
   font-weight: 700;
   color: var(--blue);
   text-decoration: none;
-  border-bottom: 2px dashed currentColor;
-  padding-bottom: 2px;
+  background-size: 100% 2px;
+  padding-bottom: 4px;
 }
 .arrow-link:hover {
   color: var(--orange);
@@ -816,11 +834,13 @@ body:has(.nav-mobile[open]) {
   line-height: 1.6;
 }
 .contact a {
-  text-decoration-color: rgba(251, 248, 242, 0.4);
-  text-underline-offset: 4px;
+  --dash: rgba(251, 248, 242, 0.45);
 }
 .contact a:hover {
-  text-decoration-color: var(--sun);
+  --dash: var(--sun);
+}
+.contact .col-list > a {
+  justify-self: start; /* la linea segue la larghezza del testo, non della colonna */
 }
 .contact .col-list {
   display: grid;
@@ -849,7 +869,6 @@ body:has(.nav-mobile[open]) {
 }
 .legal a {
   color: inherit;
-  text-underline-offset: 4px;
 }
 .legal a:hover {
   color: var(--sun);
@@ -871,8 +890,7 @@ body:has(.nav-mobile[open]) {
 }
 .credit a {
   color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(251, 248, 242, 0.35);
+  --dash: rgba(251, 248, 242, 0.4);
 }
 .credit a:hover {
   color: var(--sun);
