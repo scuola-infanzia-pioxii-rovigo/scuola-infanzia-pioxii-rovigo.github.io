@@ -799,21 +799,28 @@ body:has(.nav-mobile[open]) {
 .legal a:hover {
   color: var(--sun);
 }
-.legal .wrap.credit {
-  margin-top: 0.9rem;
-  font-size: 0.78rem;
-  color: rgba(251, 248, 242, 0.5);
-  justify-content: center;
-  text-align: center;
-}
-.legal .credit a {
-  text-decoration-color: rgba(251, 248, 242, 0.3);
-}
 .legal .wrap {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
+}
+
+/* Riga della firma: fascia a sé, blu più scuro del footer */
+.credit {
+  background: var(--ink);
+  padding-block: 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(251, 248, 242, 0.7);
+}
+.credit a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(251, 248, 242, 0.35);
+}
+.credit a:hover {
+  color: var(--sun);
 }
 
 /* ---------- 404 ---------- */
