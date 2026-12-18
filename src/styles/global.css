@@ -59,6 +59,7 @@ img {
 
 a {
   color: inherit;
+  text-decoration-style: dashed;
 }
 
 h1,
@@ -339,6 +340,7 @@ p {
 .nav-mobile .panel a[aria-current='page'] {
   color: var(--blue);
   text-decoration: underline;
+  text-decoration-style: dashed;
   text-decoration-thickness: 3px;
   text-decoration-color: var(--sun);
   text-underline-offset: 0.3em;
@@ -398,7 +400,7 @@ body:has(.nav-mobile[open]) {
   font-weight: 700;
   color: var(--blue);
   text-decoration: none;
-  border-bottom: 2px solid currentColor;
+  border-bottom: 2px dashed currentColor;
   padding-bottom: 2px;
 }
 .arrow-link:hover {
