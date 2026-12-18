@@ -58,7 +58,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang="it" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -80,6 +80,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -97,21 +98,21 @@ const jsonLd = {
           {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
         </nav>
 
-        <details class="nav-mobile">
-          <summary>
-            <span class="open-label">Menu</span>
-            <span class="close-label">Chiudi</span>
-          </summary>
-          <nav class="panel" aria-label="Principale">
-            <a class="panel-logo" href="/" aria-label={`${site.nome}, ${site.citta} – home`}>
-              <small>Scuola dell’infanzia</small>
-              <strong>Pio XII</strong>
-            </a>
-            {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
-          </nav>
-        </details>
+        <button
+          type="button"
+          class="menu-btn"
+          aria-expanded="false"
+          aria-controls="menu-panel"
+        >
+          <span class="open-label">Menu</span>
+          <span class="close-label">Chiudi</span>
+        </button>
       </div>
     </header>
+
+    <nav class="menu-panel" id="menu-panel" aria-label="Principale (mobile)">
+      {nav.map((n, i) => <a href={n.href} aria-current={current(n.href)} style={`--i:${i}`}>{n.label}</a>)}
+    </nav>
 
     <main id="contenuto">
       <slot />
@@ -236,52 +237,28 @@ const jsonLd = {
 
     <script is:inline>
       (function () {
-        var menu = document.querySelector('.nav-mobile');
-        if (!menu) return;
-        var summary = menu.querySelector('summary');
-        var panel = menu.querySelector('.panel');
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var closing = false;
-
-        // Chiusura animata: <details> toglie subito il contenuto, quindi aspetto
-        // che la tenda sia risalita e solo dopo rimuovo "open".
-        function close(focusSummary) {
-          if (!menu.open || closing) return;
-          if (reduce.matches) {
-            menu.removeAttribute('open');
-          } else {
-            closing = true;
-            menu.classList.add('closing');
-            var done = function () {
-              if (!closing) return;
-              closing = false;
-              menu.removeAttribute('open');
-              menu.classList.remove('closing');
-            };
-            panel.addEventListener('animationend', function h(e) {
-              if (e.target !== panel) return;
-              panel.removeEventListener('animationend', h);
-              done();
-            });
-            setTimeout(done, 800);
-          }
-          if (focusSummary) summary.focus();
+        var root = document.documentElement;
+        var btn = document.querySelector('.menu-btn');
+        var panel = document.getElementById('menu-panel');
+        if (!btn || !panel) return;
+        function set(open) {
+          root.classList.toggle('menu-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
-
-        summary.addEventListener('click', function (e) {
-          if (closing) { e.preventDefault(); return; }
-          if (menu.open) { e.preventDefault(); close(false); }
+        btn.addEventListener('click', function () {
+          set(!root.classList.contains('menu-open'));
         });
-        menu.addEventListener('click', function (e) {
-          if (e.target.closest && e.target.closest('.panel a')) close(false);
+        panel.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('a')) set(false);
         });
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && menu.open) close(true);
+          if (e.key === 'Escape' && root.classList.contains('menu-open')) {
+            set(false);
+            btn.focus();
+          }
         });
         window.addEventListener('pageshow', function () {
-          closing = false;
-          menu.classList.remove('closing');
-          menu.removeAttribute('open');
+          set(false);
         });
       })();
     </script>

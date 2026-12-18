@@ -200,22 +200,12 @@ p {
   background: color-mix(in srgb, var(--paper) 48%, transparent);
   backdrop-filter: blur(16px) saturate(1.5);
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.3s;
 }
 /* Safari più vecchi: il minificatore elimina il prefisso se sta nella stessa regola */
 @supports (-webkit-backdrop-filter: none) {
   .site-header {
     -webkit-backdrop-filter: blur(16px) saturate(1.5);
   }
-  .site-header:has(.nav-mobile[open]) {
-    -webkit-backdrop-filter: none;
-  }
-}
-/* Con il menu a schermo intero aperto il filtro va tolto: un backdrop-filter sull'header
-   farebbe da riferimento al pannello (position: fixed) e lo rimpicciolirebbe all'header. */
-.site-header:has(.nav-mobile[open]) {
-  backdrop-filter: none;
-  background: var(--paper);
 }
 .site-header .wrap {
   height: 100%;
@@ -251,7 +241,7 @@ p {
   gap: 0.25rem;
 }
 .nav-desktop a,
-.nav-mobile a {
+.menu-panel a {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.975rem;
@@ -269,141 +259,66 @@ p {
   color: var(--white);
 }
 
-.nav-mobile {
-  position: relative;
-}
-.nav-mobile summary {
+.menu-btn {
   position: relative;
   z-index: 2;
-  list-style: none;
   cursor: pointer;
+  font: inherit;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 0.55rem 1rem;
+  color: var(--ink);
+  background: transparent;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
 }
-.nav-mobile summary::-webkit-details-marker {
+.menu-btn .close-label,
+html.menu-open .menu-btn .open-label {
   display: none;
 }
-.nav-mobile .close-label,
-.nav-mobile[open] .open-label {
-  display: none;
-}
-.nav-mobile[open] .close-label {
+html.menu-open .menu-btn .close-label {
   display: inline;
 }
-.nav-mobile[open] summary {
+html.menu-open .menu-btn {
   background: var(--ink);
   color: var(--paper);
 }
-/* In chiusura (la tenda sta risalendo) il pulsante torna subito "Menu" */
-.nav-mobile.closing .close-label {
-  display: none;
-}
-.nav-mobile.closing .open-label {
-  display: inline;
-}
-.nav-mobile.closing summary {
-  background: transparent;
-  color: inherit;
-}
 
-/* Menu a schermo intero */
-.nav-mobile .panel {
+/* Menu a schermo intero: la tenda scende da sotto l'header.
+   Il pannello è sempre nel DOM (fuori dall'header) e si muove solo con transform:
+   resta sulla GPU e parte subito, senza dover ricalcolare la pagina. */
+.menu-panel {
   position: fixed;
-  inset: 0;
-  z-index: 1;
-  height: 100vh;
-  height: 100dvh;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 49;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: calc(var(--header-h) + 1rem) var(--gutter);
+  padding: 1rem var(--gutter) 3rem;
   overflow-y: auto;
-}
-/* La tenda è un riquadro color carta separato che scorre con transform: gira sulla GPU,
-   quindi resta fluido anche quando la pagina sotto è impegnata (clip-path no). */
-.nav-mobile .panel::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
   background: var(--paper);
+  transform: translateY(-100%);
+  visibility: hidden;
   will-change: transform;
-  animation: curtain-down 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+  /* chiusura: la tenda risale */
+  transition:
+    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0.55s;
 }
-.nav-mobile.closing .panel::before {
-  animation: curtain-up 0.5s cubic-bezier(0.76, 0, 0.24, 1) both;
+html.menu-open .menu-panel {
+  transform: none;
+  visibility: visible;
+  /* apertura: un po' più lenta, la tenda scende */
+  transition:
+    transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s;
 }
-@keyframes curtain-down {
-  from {
-    transform: translateY(calc(var(--header-h) - 100%));
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes curtain-up {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(calc(var(--header-h) - 100%));
-  }
-}
-/* Le voci compaiono una dopo l'altra mentre la tenda scende */
-.nav-mobile[open]:not(.closing) .panel a:not(.panel-logo) {
-  animation: item-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(0.22s + var(--i, 0) * 0.055s);
-}
-.nav-mobile .panel a:nth-child(2) { --i: 0; }
-.nav-mobile .panel a:nth-child(3) { --i: 1; }
-.nav-mobile .panel a:nth-child(4) { --i: 2; }
-.nav-mobile .panel a:nth-child(5) { --i: 3; }
-.nav-mobile .panel a:nth-child(6) { --i: 4; }
-.nav-mobile .panel a:nth-child(7) { --i: 5; }
-.nav-mobile .panel a:nth-child(8) { --i: 6; }
-@keyframes item-in {
-  from {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-mobile .panel::before,
-  .nav-mobile .panel a {
-    animation: none !important;
-  }
-}
-.nav-mobile .panel-logo {
-  position: absolute;
-  top: 0;
-  left: var(--gutter);
-  height: var(--header-h);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-decoration: none;
-  line-height: 1.05;
-}
-.nav-mobile .panel-logo small {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.nav-mobile .panel-logo strong {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  color: var(--blue);
-}
-.nav-mobile .panel a:not(.panel-logo) {
+.menu-panel a {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.9rem, 8vw, 2.6rem);
@@ -412,8 +327,20 @@ p {
   text-align: center;
   padding: 0.55rem 1.25rem;
   border-radius: 999px;
+  /* chiusura: le voci svaniscono subito mentre la tenda sale */
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.2s, transform 0.2s;
 }
-.nav-mobile .panel a[aria-current='page'] {
+/* apertura: le voci compaiono una dopo l'altra mentre la tenda scende */
+html.menu-open .menu-panel a {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease calc(0.3s + var(--i, 0) * 0.055s),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.3s + var(--i, 0) * 0.055s);
+}
+.menu-panel a[aria-current='page'] {
   color: var(--blue);
   --dash: var(--sun);
   background-image: repeating-linear-gradient(90deg, var(--dash) 0 7px, transparent 7px 16px);
@@ -422,16 +349,42 @@ p {
   background-position: 0 calc(100% + 0.2em);
   background-size: 100% 3px;
 }
-body:has(.nav-mobile[open]) {
+html.menu-open body {
   overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-panel a {
+    transition: none !important;
+  }
+}
+/* Senza JavaScript il menu resta un normale elenco sotto l'header */
+.no-js .menu-btn {
+  display: none;
+}
+.no-js .menu-panel {
+  position: static;
+  transform: none;
+  visibility: visible;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.no-js .menu-panel a {
+  opacity: 1;
+  transform: none;
+  font-size: 1.25rem;
 }
 
 @media (min-width: 820px) {
   .nav-desktop {
     display: flex;
   }
-  .nav-mobile {
+  .menu-btn,
+  .menu-panel {
     display: none;
+  }
+  html.menu-open body {
+    overflow: visible;
   }
 }
 
