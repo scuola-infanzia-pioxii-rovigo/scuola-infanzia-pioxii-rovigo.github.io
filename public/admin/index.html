@@ -5,8 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Gestione del sito</title>
+    <style>
+      /* Link "Vedi il sito": fisso in basso a sinistra, sotto l'elenco delle collezioni.
+         Indipendente dall'interno di Sveltia CMS (che non permette link propri nella sidebar). */
+      .vedi-sito {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 900;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font: 500 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        text-decoration: none !important;
+        color: #1c4fa0;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .vedi-sito:hover {
+        background: #eef3fb;
+      }
+      .vedi-sito:focus-visible {
+        outline: 2px solid #1c4fa0;
+        outline-offset: 2px;
+      }
+      /* Solo dove la sidebar è visibile (schermi larghi); su telefono coprirebbe il contenuto */
+      @media (min-width: 900px) {
+        .vedi-sito {
+          display: inline-flex;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        .vedi-sito {
+          color: #9db9ec;
+          background: #2a2d33;
+          border-color: rgba(255, 255, 255, 0.18);
+        }
+        .vedi-sito:hover {
+          background: #353941;
+        }
+      }
+    </style>
   </head>
   <body>
+    <a class="vedi-sito" href="https://pioxiirovigo.it/" target="_blank" rel="noopener">Vedi il sito <span aria-hidden="true">↗</span></a>
     <script src="https://unpkg.com/@sveltia/cms@0.217.0/dist/sveltia-cms.js"></script>
   </body>
 </html>
