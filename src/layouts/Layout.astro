@@ -249,10 +249,13 @@ const jsonLd = {
           set(!root.classList.contains('menu-open'));
         });
         // Voce che porta a un'altra pagina: il menu resta aperto e sfuma nella nuova pagina.
-        // Voce della pagina in cui si è già: la tenda risale.
+        // Voce della pagina in cui si è già: niente ricarica, la tenda risale e si torna in cima.
         panel.addEventListener('click', function (e) {
           var link = e.target.closest && e.target.closest('a');
-          if (link && link.pathname === window.location.pathname) set(false);
+          if (!link || link.pathname !== window.location.pathname) return;
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          set(false);
         });
         // Tornando indietro la pagina può riapparire com'era stata lasciata, col menu aperto:
         // va chiuso di colpo, senza mostrare la tenda che risale.
