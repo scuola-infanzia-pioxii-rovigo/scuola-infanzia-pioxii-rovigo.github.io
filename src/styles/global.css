@@ -352,6 +352,23 @@ html.menu-open .menu-panel a {
 html.menu-open body {
   overflow: hidden;
 }
+/* Chiusura immediata, senza animazione (ritorno con il tasto "indietro") */
+html.menu-instant .menu-panel,
+html.menu-instant .menu-panel a {
+  transition: none !important;
+}
+
+/* Sfumatura breve nel passaggio da una pagina all'altra del sito. Solo CSS:
+   i browser che non la supportano (es. Firefox) cambiano pagina come sempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .menu-panel,
   .menu-panel a {
